@@ -76,6 +76,24 @@ All 7 agents ran in parallel (`parallel()`).
 1 synthesis agent writing the final report
 ```
 
+## Cost Estimate
+
+**Model:** Claude Sonnet 4.6 — $3.00/MTok input, $15.00/MTok output
+
+The task notification reports `subagent_tokens: 807,242` as a combined total (input + output) across all 27 subagents. The input/output split is not reported separately; the estimate below uses a 70/30 assumption based on the workflow's shape — Phases 2 and 3 are heavily input-dominated (large fetched documents fed into agents), while Phase 4 produces substantial output (the full report).
+
+| Scenario | Input tokens | Output tokens | Input cost | Output cost | Total |
+|---|---|---|---|---|---|
+| 80% input / 20% output | ~645,800 | ~161,400 | $1.94 | $2.42 | **~$4.36** |
+| 70% input / 30% output (estimated) | ~565,100 | ~242,100 | $1.70 | $3.63 | **~$5.33** |
+| 60% input / 40% output | ~484,300 | ~322,900 | $1.45 | $4.84 | **~$6.29** |
+
+**Best estimate: ~$5** for the full 27-agent run.
+
+Note: this estimate covers subagent tokens only. The main conversation context (planning, constructing the script, analyzing results) is billed separately and adds a small additional amount. Prompt caching, if active, would reduce the effective input cost.
+
+---
+
 ## Concurrency Pattern
 
 ```

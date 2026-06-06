@@ -61,6 +61,7 @@ Phase 4 — Synthesize  1 agent writing the final report
 | Total tokens (subagents) | 807,242 |
 | Total tool uses | 463 |
 | Wall-clock duration | ~25 minutes |
+| Estimated cost | ~$5 (Sonnet 4.6, 70/30 input/output split assumed) |
 
 ---
 
