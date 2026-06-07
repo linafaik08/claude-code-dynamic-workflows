@@ -12,15 +12,11 @@ The goal was to use the workflow harness — not a human researcher — to fan o
 
 For a deeper dive, check out the blog post on [The AI Practitioner](https://aipractitioner.substack.com/).
 
----
-
 ## What Is a Claude Code Workflow?
 
 Claude Code's workflow system lets you write a JavaScript orchestration script that spawns and coordinates multiple AI sub-agents in parallel or in sequence. Each agent runs independently, can search the web, read documents, and return structured data. The orchestrator script routes results between agents, handles deduplication, and controls the overall research pipeline.
 
 This makes it possible to do in minutes what would otherwise require hours of manual literature review — across many sources simultaneously, with structured cross-checking built in.
-
----
 
 ## This Run
 
@@ -62,8 +58,6 @@ Phase 4 — Synthesize  1 agent writing the final report
 | Total tool uses | 463 |
 | Wall-clock duration | ~25 minutes |
 | Estimated cost | ~$5 (Sonnet 4.6, 70/30 input/output split assumed) |
-
----
 
 ## Repository Structure
 
@@ -108,8 +102,6 @@ The script is ~200 lines of plain JavaScript. Key patterns to notice:
 - **Deduplication in plain JS** — title-based dedup between phases, no agent needed
 - **`phase()`** calls — group agents into named progress buckets for `/workflows` live monitoring
 
----
-
 ## Key Findings at a Glance
 
 The report covers 18 empirical studies (2022–2025). The short version:
@@ -126,8 +118,6 @@ The report covers 18 empirical studies (2022–2025). The short version:
 
 **The methodological red flag:**
 The five studies finding the largest positive effects are all vendor-affiliated. The three studies finding null or negative results for experienced developers were funded independently. This pattern is not sufficient to dismiss the positive findings, but it should calibrate confidence significantly.
-
----
 
 ## How to Reproduce This
 
@@ -149,8 +139,6 @@ To re-run the exact same script:
 # In Claude Code, reference the saved script path
 # The model can resume with: Workflow({scriptPath: "workflow-script.js"})
 ```
-
----
 
 ## Notes on Interpreting Workflow Output
 
